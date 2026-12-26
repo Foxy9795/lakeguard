@@ -1,0 +1,91 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-019",
+  "created_utc": "2026-12-10T14:35:24.331078+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "iceberg",
+  "table_entry_relative": "metadata/00001-aaa75837-c4ca-4f46-bbba-f8c89740071b.metadata.json",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "pyiceberg: multiset mismatch (expected_rows=1, actual_rows=0, missing_rows=1, extra_rows=0)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 1,
+    "actual_rows": 0,
+    "missing_rows": 1,
+    "extra_rows": 0,
+    "missing_sample_hex": "00000002010240000000000000000101070001010000000207e8010100000000000000",
+    "extra_sample_hex": null,
+    "engine": "pyiceberg",
+    "engine_version": "0.12.0",
+    "plan": "StaticTable(file://C:/Users/siddh/AppData/Local/Temp/lg_phase5_d3dwdmay/ice_wh/ns/t19/metadata/00001-aaa75837-c4ca-4f46-bbba-f8c89740071b.metadata.json).scan(row_filter=EqualTo(term=Reference(name='ts'), literal=literal('2024-01-01T00:00:00')), snapshot_id=None, limit=None)"
+  },
+  "risk_rules": [
+    "R_INT96_TIMESTAMP"
+  ],
+  "nan_policy": "IEEE_754",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "FilterNode",
+    "child": {
+      "__ast__": "ScanNode",
+      "table_name": "t",
+      "alias": null,
+      "columns": null
+    },
+    "predicate": {
+      "__ast__": "BinaryOp",
+      "op": "=",
+      "left": {
+        "__ast__": "ColRef",
+        "name": "ts",
+        "qualifier": null
+      },
+      "right": {
+        "__ast__": "Literal",
+        "value": {
+          "__ts_ntz__": [
+            2024,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            "us"
+          ]
+        },
+        "logical_type": {
+          "__type__": "TimestampType",
+          "unit": "us",
+          "tz": null
+        }
+      }
+    }
+  },
+  "minimization": null,
+  "notes": "pyiceberg#4645 INT96 sub-microsecond filter pushdown",
+  "oracle_expected_schema": null,
+  "oracle_expected_rows": null,
+  "file_sha256s": {
+    "data/int96_subus.parquet": "5435c5a0e96f384e856fd260bf07aee3b30d93b0bf6b67b0da3e347db4285330",
+    "metadata/00000-f5af18eb-aed1-4482-8130-7e4189a6eb19.metadata.json": "e0e3f47c7c23cf81b33d90e231ba54191852230e94206bda1db9d7ec69f53a07",
+    "metadata/00001-aaa75837-c4ca-4f46-bbba-f8c89740071b.metadata.json": "9ed927051c909fdd1f9b14e2d2a194e0b3e973af5dcde58135740cd62bb70f0f",
+    "metadata/8558416d-56a2-4877-9c6a-296f378153ec-data-s0.avro": "0a8ae64501aad2bffc75998f965fcb4188b2e620e44596f18ad71acccd72a86b",
+    "metadata/snap-2633495908595388967-0-8558416d-56a2-4877-9c6a-296f378153ec.avro": "e76794afba562ff1638655943884bc79c00d8fbcf65e0cb406a66c0f701de60d"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-019\""
+}

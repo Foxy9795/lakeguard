@@ -1,0 +1,77 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-042",
+  "created_utc": "2026-12-10T14:35:30.911005+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "delta",
+  "table_entry_relative": ".",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "deltalake: multiset mismatch (expected_rows=1, actual_rows=2, missing_rows=0, extra_rows=1)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 1,
+    "actual_rows": 2,
+    "missing_rows": 0,
+    "extra_rows": 1,
+    "missing_sample_hex": null,
+    "extra_sample_hex": "000000010102400000000000000008",
+    "engine": "deltalake",
+    "engine_version": "1.7.0",
+    "plan": "DeltaTable(lg042_delta, version=None).to_pyarrow_table(columns=None, engine='datafusion')"
+  },
+  "risk_rules": [],
+  "nan_policy": "IEEE_754",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "ScanNode",
+    "table_name": "t",
+    "alias": null,
+    "columns": null
+  },
+  "minimization": null,
+  "notes": "delta-rs#4892 fractional predicate rounded qty < 8.5",
+  "oracle_expected_schema": {
+    "schema_id": 0,
+    "fields": [
+      {
+        "field_id": 1,
+        "name": "qty",
+        "logical_type": {
+          "__type__": "IntType",
+          "bits": 64,
+          "signed": true
+        },
+        "nullable": true,
+        "physical_name": null,
+        "initial_default": null,
+        "write_default": null
+      }
+    ]
+  },
+  "oracle_expected_rows": [
+    {
+      "qty": 9
+    }
+  ],
+  "file_sha256s": {
+    "_delta_log/00000000000000000000.json": "6a8c477bfb1d6ca63bf2d3a4b87bac36453a59af423664992919bf3d7176bf16",
+    "_delta_log/00000000000000000001.json": "4205ab8c132fc0ffb860eef39f5995e5762d047d84238fee610f9ee9a0c0bbc7",
+    "part-00000-2fa7cf3c-1a29-4c46-8044-7466ccc524fd-c000.snappy.parquet": "c366940b9d8aea5659122ae01b808a2f3f140bef38e7c6c6c20fd7f035568bcf",
+    "part-00000-6bdfaca8-fecd-47d3-9922-d7d3ad26a1cc-c000.snappy.parquet": "aa226ff056d1f76347869a59c688171a55ae1ef6476d8348a76a4c7e6156a472"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-042\""
+}

@@ -1,0 +1,375 @@
+{
+  "generated_utc": "2026-12-10T14:33:53.810061+00:00",
+  "total_histories": 1000,
+  "train_histories": 600,
+  "holdout_histories": 400,
+  "total_semantic_test_cases": 20346,
+  "total_synthetic_mutations": 80,
+  "synthetic_tp": 80,
+  "synthetic_fn": 0,
+  "feature_coverage_train": "18/18",
+  "feature_coverage_holdout": "18/18",
+  "verdict_counts": {
+    "VERIFIED WITHIN DECLARED SCOPE": 12895,
+    "INCORRECT": 2400,
+    "UNSUPPORTED": 4941,
+    "INCONCLUSIVE": 110
+  },
+  "by_format": {
+    "parquet": {
+      "VERIFIED WITHIN DECLARED SCOPE": 7400,
+      "INCORRECT": 2400,
+      "UNSUPPORTED": 600
+    },
+    "delta": {
+      "VERIFIED WITHIN DECLARED SCOPE": 2079,
+      "UNSUPPORTED": 2819,
+      "INCONCLUSIVE": 110
+    },
+    "iceberg_v3": {
+      "VERIFIED WITHIN DECLARED SCOPE": 1566,
+      "UNSUPPORTED": 1372
+    },
+    "iceberg_v2": {
+      "VERIFIED WITHIN DECLARED SCOPE": 1850,
+      "UNSUPPORTED": 150
+    }
+  },
+  "by_engine": {
+    "lakeguard_storage_oracle": {
+      "VERIFIED WITHIN DECLARED SCOPE": 1000
+    },
+    "duckdb": {
+      "INCORRECT": 1200,
+      "VERIFIED WITHIN DECLARED SCOPE": 1470,
+      "INCONCLUSIVE": 110
+    },
+    "polars": {
+      "VERIFIED WITHIN DECLARED SCOPE": 2375,
+      "UNSUPPORTED": 2375
+    },
+    "pyarrow": {
+      "INCORRECT": 1200,
+      "VERIFIED WITHIN DECLARED SCOPE": 400,
+      "UNSUPPORTED": 300
+    },
+    "datafusion": {
+      "VERIFIED WITHIN DECLARED SCOPE": 1900
+    },
+    "lakeguard_ref_evaluator": {
+      "VERIFIED WITHIN DECLARED SCOPE": 5250,
+      "UNSUPPORTED": 750
+    },
+    "deltalake": {
+      "UNSUPPORTED": 1441
+    },
+    "pyiceberg": {
+      "VERIFIED WITHIN DECLARED SCOPE": 500,
+      "UNSUPPORTED": 75
+    }
+  },
+  "by_split": {
+    "train": {
+      "VERIFIED WITHIN DECLARED SCOPE": 7715,
+      "INCORRECT": 1440,
+      "UNSUPPORTED": 2966,
+      "INCONCLUSIVE": 90
+    },
+    "holdout": {
+      "VERIFIED WITHIN DECLARED SCOPE": 5180,
+      "INCORRECT": 960,
+      "UNSUPPORTED": 1975,
+      "INCONCLUSIVE": 20
+    }
+  },
+  "tier_distribution": {
+    "1": 4750,
+    "2": 250
+  },
+  "storage_oracle_files_decoded": 7381,
+  "evidence_cache_files_reused": 36855,
+  "evidence_cache_files_decoded": 0,
+  "step_b_oracle_fastpath_queries": 0,
+  "real_engine_disagreements_sample_count": 50,
+  "real_engine_disagreements_sample": [
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "full_scan",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "full_scan",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_int_gt",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_int_gt",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_int_eq_null",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_int_eq_null",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_float_gt",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP;R_NAN_PUSHDOWN"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_float_gt",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP;R_NAN_PUSHDOWN"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_float_isnan",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP;R_NAN_PUSHDOWN"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_float_isnan",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP;R_NAN_PUSHDOWN"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_str_gt",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 0,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1001,
+      "query_name": "filter_str_gt",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 1,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1003,
+      "query_name": "full_scan",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 1,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1003,
+      "query_name": "full_scan",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 1,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1003,
+      "query_name": "filter_int_gt",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 1,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1003,
+      "query_name": "filter_int_gt",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 2,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1005,
+      "query_name": "full_scan",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 2,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1005,
+      "query_name": "full_scan",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 2,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1005,
+      "query_name": "filter_int_gt",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 2,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1005,
+      "query_name": "filter_int_gt",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 3,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1007,
+      "query_name": "full_scan",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 3,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1007,
+      "query_name": "full_scan",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 3,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1007,
+      "query_name": "filter_int_gt",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 3,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1007,
+      "query_name": "filter_int_gt",
+      "engine": "pyarrow",
+      "detail": "pyarrow: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='ns', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    },
+    {
+      "history_idx": 4,
+      "split": "train",
+      "format": "parquet",
+      "seed": 1009,
+      "query_name": "full_scan",
+      "engine": "duckdb",
+      "detail": "duckdb: column 'ts_utc' timestamp tz vs ntz mismatch: expected TimestampType(unit='us', tz='UTC'), got TimestampType(unit='us', tz=None)",
+      "risk_rules": "R_TIMESTAMP_TZ;R_TIMESTAMP_NS;R_INT96_TIMESTAMP"
+    }
+  ],
+  "minimization_benchmarks": [
+    {
+      "id": "M01_nan_min_max_corruption_v0",
+      "before_rows": 12,
+      "after_rows": 1,
+      "before_cols": 4,
+      "after_cols": 1,
+      "reproduced": true
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v0",
+      "before_rows": 3,
+      "after_rows": 1,
+      "before_cols": 2,
+      "after_cols": 1,
+      "reproduced": true
+    }
+  ],
+  "performance": {
+    "generation_seconds": 0.935,
+    "verification_seconds": 1648.591,
+    "cases_per_second": 12.34,
+    "latency_p50_ms": 8.202,
+    "latency_p95_ms": 216.643,
+    "latency_mean_ms": 47.518,
+    "rss_start_mib": 119.16,
+    "rss_peak_mib": 281.21,
+    "max_single_table_disk_bytes": 222758
+  }
+}

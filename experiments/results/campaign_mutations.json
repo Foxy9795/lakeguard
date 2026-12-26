@@ -1,0 +1,825 @@
+{
+  "total_mutations": 80,
+  "tp": 80,
+  "fn": 0,
+  "minimization_benchmarks": [
+    {
+      "id": "M01_nan_min_max_corruption_v0",
+      "before_rows": 12,
+      "after_rows": 1,
+      "before_cols": 4,
+      "after_cols": 1,
+      "reproduced": true
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v0",
+      "before_rows": 3,
+      "after_rows": 1,
+      "before_cols": 2,
+      "after_cols": 1,
+      "reproduced": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "M01_nan_min_max_corruption_v0",
+      "category": "M01_nan_min_max_corruption",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M01_nan_min_max_corruption_v1",
+      "category": "M01_nan_min_max_corruption",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M01_nan_min_max_corruption_v2",
+      "category": "M01_nan_min_max_corruption",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M01_nan_min_max_corruption_v3",
+      "category": "M01_nan_min_max_corruption",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M01_nan_min_max_corruption_v4",
+      "category": "M01_nan_min_max_corruption",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M02_duplicate_col_names_v0",
+      "category": "M02_duplicate_col_names",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M02_duplicate_col_names_v1",
+      "category": "M02_duplicate_col_names",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M02_duplicate_col_names_v2",
+      "category": "M02_duplicate_col_names",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M02_duplicate_col_names_v3",
+      "category": "M02_duplicate_col_names",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M02_duplicate_col_names_v4",
+      "category": "M02_duplicate_col_names",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M03_resurrected_pos_delete_v0",
+      "category": "M03_resurrected_pos_delete",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M03_resurrected_pos_delete_v1",
+      "category": "M03_resurrected_pos_delete",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M03_resurrected_pos_delete_v2",
+      "category": "M03_resurrected_pos_delete",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M03_resurrected_pos_delete_v3",
+      "category": "M03_resurrected_pos_delete",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M03_resurrected_pos_delete_v4",
+      "category": "M03_resurrected_pos_delete",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M04_same_seq_eq_delete_order_v0",
+      "category": "M04_same_seq_eq_delete_order",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M04_same_seq_eq_delete_order_v1",
+      "category": "M04_same_seq_eq_delete_order",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M04_same_seq_eq_delete_order_v2",
+      "category": "M04_same_seq_eq_delete_order",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M04_same_seq_eq_delete_order_v3",
+      "category": "M04_same_seq_eq_delete_order",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M04_same_seq_eq_delete_order_v4",
+      "category": "M04_same_seq_eq_delete_order",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M05_zombie_col_name_reuse_v0",
+      "category": "M05_zombie_col_name_reuse",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M05_zombie_col_name_reuse_v1",
+      "category": "M05_zombie_col_name_reuse",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M05_zombie_col_name_reuse_v2",
+      "category": "M05_zombie_col_name_reuse",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M05_zombie_col_name_reuse_v3",
+      "category": "M05_zombie_col_name_reuse",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M05_zombie_col_name_reuse_v4",
+      "category": "M05_zombie_col_name_reuse",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M06_time_travel_wrong_snapshot_v0",
+      "category": "M06_time_travel_wrong_snapshot",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M06_time_travel_wrong_snapshot_v1",
+      "category": "M06_time_travel_wrong_snapshot",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M06_time_travel_wrong_snapshot_v2",
+      "category": "M06_time_travel_wrong_snapshot",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M06_time_travel_wrong_snapshot_v3",
+      "category": "M06_time_travel_wrong_snapshot",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M06_time_travel_wrong_snapshot_v4",
+      "category": "M06_time_travel_wrong_snapshot",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M07_delta_missing_dv_resurrection_v0",
+      "category": "M07_delta_missing_dv_resurrection",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M07_delta_missing_dv_resurrection_v1",
+      "category": "M07_delta_missing_dv_resurrection",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M07_delta_missing_dv_resurrection_v2",
+      "category": "M07_delta_missing_dv_resurrection",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M07_delta_missing_dv_resurrection_v3",
+      "category": "M07_delta_missing_dv_resurrection",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M07_delta_missing_dv_resurrection_v4",
+      "category": "M07_delta_missing_dv_resurrection",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M08_delta_empty_string_null_part_v0",
+      "category": "M08_delta_empty_string_null_part",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M08_delta_empty_string_null_part_v1",
+      "category": "M08_delta_empty_string_null_part",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M08_delta_empty_string_null_part_v2",
+      "category": "M08_delta_empty_string_null_part",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M08_delta_empty_string_null_part_v3",
+      "category": "M08_delta_empty_string_null_part",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M08_delta_empty_string_null_part_v4",
+      "category": "M08_delta_empty_string_null_part",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M09_int96_out_of_range_tz_v0",
+      "category": "M09_int96_out_of_range_tz",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M09_int96_out_of_range_tz_v1",
+      "category": "M09_int96_out_of_range_tz",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M09_int96_out_of_range_tz_v2",
+      "category": "M09_int96_out_of_range_tz",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M09_int96_out_of_range_tz_v3",
+      "category": "M09_int96_out_of_range_tz",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M09_int96_out_of_range_tz_v4",
+      "category": "M09_int96_out_of_range_tz",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M10_empty_relation_sum_zero_v0",
+      "category": "M10_empty_relation_sum_zero",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M10_empty_relation_sum_zero_v1",
+      "category": "M10_empty_relation_sum_zero",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M10_empty_relation_sum_zero_v2",
+      "category": "M10_empty_relation_sum_zero",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M10_empty_relation_sum_zero_v3",
+      "category": "M10_empty_relation_sum_zero",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M10_empty_relation_sum_zero_v4",
+      "category": "M10_empty_relation_sum_zero",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M11_decimal_precision_loss_v0",
+      "category": "M11_decimal_precision_loss",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M11_decimal_precision_loss_v1",
+      "category": "M11_decimal_precision_loss",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M11_decimal_precision_loss_v2",
+      "category": "M11_decimal_precision_loss",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M11_decimal_precision_loss_v3",
+      "category": "M11_decimal_precision_loss",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M11_decimal_precision_loss_v4",
+      "category": "M11_decimal_precision_loss",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M12_null_count_omitted_stats_v0",
+      "category": "M12_null_count_omitted_stats",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M12_null_count_omitted_stats_v1",
+      "category": "M12_null_count_omitted_stats",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M12_null_count_omitted_stats_v2",
+      "category": "M12_null_count_omitted_stats",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M12_null_count_omitted_stats_v3",
+      "category": "M12_null_count_omitted_stats",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M12_null_count_omitted_stats_v4",
+      "category": "M12_null_count_omitted_stats",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M13_truncated_string_bounds_v0",
+      "category": "M13_truncated_string_bounds",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M13_truncated_string_bounds_v1",
+      "category": "M13_truncated_string_bounds",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M13_truncated_string_bounds_v2",
+      "category": "M13_truncated_string_bounds",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M13_truncated_string_bounds_v3",
+      "category": "M13_truncated_string_bounds",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M13_truncated_string_bounds_v4",
+      "category": "M13_truncated_string_bounds",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M14_row_group_footer_count_lie_v0",
+      "category": "M14_row_group_footer_count_lie",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M14_row_group_footer_count_lie_v1",
+      "category": "M14_row_group_footer_count_lie",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M14_row_group_footer_count_lie_v2",
+      "category": "M14_row_group_footer_count_lie",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M14_row_group_footer_count_lie_v3",
+      "category": "M14_row_group_footer_count_lie",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M14_row_group_footer_count_lie_v4",
+      "category": "M14_row_group_footer_count_lie",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M15_2level_list_encoding_v0",
+      "category": "M15_2level_list_encoding",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M15_2level_list_encoding_v1",
+      "category": "M15_2level_list_encoding",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M15_2level_list_encoding_v2",
+      "category": "M15_2level_list_encoding",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M15_2level_list_encoding_v3",
+      "category": "M15_2level_list_encoding",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M15_2level_list_encoding_v4",
+      "category": "M15_2level_list_encoding",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v0",
+      "category": "M16_duckdb_nan_ieee754_div",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v1",
+      "category": "M16_duckdb_nan_ieee754_div",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v2",
+      "category": "M16_duckdb_nan_ieee754_div",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v3",
+      "category": "M16_duckdb_nan_ieee754_div",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    },
+    {
+      "id": "M16_duckdb_nan_ieee754_div_v4",
+      "category": "M16_duckdb_nan_ieee754_div",
+      "kind": "mutation",
+      "detected": true,
+      "verdict": "INCORRECT",
+      "tp": true,
+      "fn": false,
+      "fp": false
+    }
+  ]
+}

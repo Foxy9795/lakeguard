@@ -1,0 +1,78 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-053",
+  "created_utc": "2026-12-10T14:35:33.260622+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "iceberg",
+  "table_entry_relative": "metadata/00001-7670aa13-ac54-4678-8ad6-77184ce2569c.metadata.json",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "duckdb: multiset mismatch (expected_rows=1, actual_rows=0, missing_rows=1, extra_rows=0)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 1,
+    "actual_rows": 0,
+    "missing_rows": 1,
+    "extra_rows": 0,
+    "missing_sample_hex": "000000020102200000000000000001010220ffffffff80000000",
+    "extra_sample_hex": null,
+    "engine": "duckdb",
+    "engine_version": "2.0.1",
+    "plan": "\u256d\u2500 Projection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Projections: id, age   \u2502\n\u2502 ~0 rows                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\u256d\u2500 Iceberg Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Function: ICEBERG_SCAN \u2502\n\u2502 Projections: age, id   \u2502\n\u2502 Filters: age <= -100   \u2502\n\u2502 ~0 rows                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+  },
+  "risk_rules": [],
+  "nan_policy": "TOTAL_ORDER",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "FilterNode",
+    "child": {
+      "__ast__": "ScanNode",
+      "table_name": "t",
+      "alias": null,
+      "columns": null
+    },
+    "predicate": {
+      "__ast__": "BinaryOp",
+      "op": "<=",
+      "left": {
+        "__ast__": "ColRef",
+        "name": "age",
+        "qualifier": null
+      },
+      "right": {
+        "__ast__": "Literal",
+        "value": -100,
+        "logical_type": {
+          "__type__": "IntType",
+          "bits": 32,
+          "signed": true
+        }
+      }
+    }
+  },
+  "minimization": null,
+  "notes": "duckdb-iceberg#1837 truncate(10, INT32_MIN) over-pruning",
+  "oracle_expected_schema": null,
+  "oracle_expected_rows": null,
+  "file_sha256s": {
+    "data/p1.parquet": "46e654e30d7cef0e66a6fcec25685f5b64b30e88e9e85b516cb31b639706e2d9",
+    "metadata/00000-beb9b5b7-5e4a-437f-9bc1-f9365eb6ea18.metadata.json": "b3e91c93a3005b4d73ade71771492214d2296574b19c3a9ab275108013ae9ba2",
+    "metadata/00001-7670aa13-ac54-4678-8ad6-77184ce2569c.metadata.json": "dc5804893a3d4986b562d02b2c2d3827893ccb7622f482e5aa270ba05feba01a",
+    "metadata/05dbe8b4-7326-451d-8517-248c9d78c131-data-s0.avro": "f30e7757d1e970203358abfbe276b306fa17e6d0fd98b149992c735f49bf9b02",
+    "metadata/snap-9069809859535194006-0-05dbe8b4-7326-451d-8517-248c9d78c131.avro": "841881bd008f153342f2b47eb85d1270b12d4ec4635e1dc13ef494518c215b9d"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-053\""
+}

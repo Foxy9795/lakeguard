@@ -1,0 +1,96 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-039",
+  "created_utc": "2026-12-10T14:35:29.934114+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "delta",
+  "table_entry_relative": ".",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "deltalake: multiset mismatch (expected_rows=2, actual_rows=2, missing_rows=1, extra_rows=1)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 2,
+    "actual_rows": 2,
+    "missing_rows": 1,
+    "extra_rows": 1,
+    "missing_sample_hex": "0000000201024000000000000000010103407ff8000000000000",
+    "extra_sample_hex": "0000000201024000000000000000630103404022000000000000",
+    "engine": "deltalake",
+    "engine_version": "1.7.0",
+    "plan": "DeltaTable(lg039_delta, version=None).to_pyarrow_table(columns=None, engine='datafusion')"
+  },
+  "risk_rules": [],
+  "nan_policy": "IEEE_754",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "ScanNode",
+    "table_name": "t",
+    "alias": null,
+    "columns": null
+  },
+  "minimization": null,
+  "notes": "delta-rs#5007 DataFusion constant replacement corrupted NaN row",
+  "oracle_expected_schema": {
+    "schema_id": 0,
+    "fields": [
+      {
+        "field_id": 1,
+        "name": "id",
+        "logical_type": {
+          "__type__": "IntType",
+          "bits": 64,
+          "signed": true
+        },
+        "nullable": true,
+        "physical_name": null,
+        "initial_default": null,
+        "write_default": null
+      },
+      {
+        "field_id": 2,
+        "name": "f",
+        "logical_type": {
+          "__type__": "FloatType",
+          "bits": 64
+        },
+        "nullable": true,
+        "physical_name": null,
+        "initial_default": null,
+        "write_default": null
+      }
+    ]
+  },
+  "oracle_expected_rows": [
+    {
+      "id": 1,
+      "f": {
+        "__float_special__": "nan"
+      }
+    },
+    {
+      "id": 99,
+      "f": 9.0
+    }
+  ],
+  "file_sha256s": {
+    "_delta_log/00000000000000000000.json": "ba6821cec28bb4e32bbfd394430f324a1c65158044fa525f2e65dff104cc2c78",
+    "_delta_log/00000000000000000001.json": "76fb6f6f43ab77fe6c008e6ba8f4ba73960d7343ae992a3458a63dd9c9ced98a",
+    "part-00000-87a74a82-85a2-493d-b695-221aa5467670-c000.snappy.parquet": "78255bcb42398969d77e95a04cf19bc98aeac788f26e3a6894c84f28ab354cd4",
+    "part-00000-d8177cdb-e3e7-4935-9428-ee36c8af50ff-c000.snappy.parquet": "002576666ed3664b5caf72ff317c3f0df1c6223d23e0d9e2499b97e1d13d711c"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-039\""
+}

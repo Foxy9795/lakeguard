@@ -1,0 +1,58 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-077",
+  "created_utc": "2026-12-10T14:35:41.369429+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "parquet",
+  "table_entry_relative": ".",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "datafusion: multiset mismatch (expected_rows=2, actual_rows=2, missing_rows=1, extra_rows=1)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 2,
+    "actual_rows": 2,
+    "missing_rows": 1,
+    "extra_rows": 1,
+    "missing_sample_hex": "0000000201024000000000000000010103407ff8000000000000",
+    "extra_sample_hex": "000000020102400000000000000001010340ba854ae5c7de0091",
+    "engine": "datafusion",
+    "engine_version": "55.0.0",
+    "plan": "{'plan_type': 'logical_plan', 'plan': 'SubqueryAlias: t\\n  TableScan: _lg_tbl_0 projection=[id, c0]'}\n{'plan_type': 'physical_plan', 'plan': 'DataSourceExec: file_groups={1 group: [[C:/Users/siddh/AppData/Local/Temp/lg_phase5_d3dwdmay/lg077.parquet]]}, projection=[id, c0], file_type=parquet\\n'}"
+  },
+  "risk_rules": [],
+  "nan_policy": "TOTAL_ORDER",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "ScanNode",
+    "table_name": "t",
+    "alias": null,
+    "columns": null
+  },
+  "minimization": {
+    "before_rows": 2,
+    "after_rows": 2,
+    "before_cols": 3,
+    "after_cols": 1
+  },
+  "notes": "datafusion#26490 SELECT replaces NaN with constant stats min==max",
+  "oracle_expected_schema": null,
+  "oracle_expected_rows": null,
+  "file_sha256s": {
+    "lg077.parquet": "4e49ff9eae7d678756a0ba9d4b86f8e043e07c14d571b32171ad4548f1b823c2"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-077\""
+}

@@ -1,0 +1,636 @@
+{
+  "audit_version": "1.0",
+  "defects_catalog": {
+    "total_entries": 96,
+    "initial_leads_count": 8,
+    "initial_lead_ids": [
+      "LG-001",
+      "LG-002",
+      "LG-003",
+      "LG-004",
+      "LG-005",
+      "LG-006",
+      "LG-007",
+      "LG-008"
+    ],
+    "additional_defects_count": 88,
+    "required_fields": [
+      "source_url",
+      "opening_date",
+      "current_status",
+      "affected_implementation",
+      "root_cause",
+      "existing_fixes",
+      "reproduction_requirements",
+      "severity",
+      "current_tool_detection",
+      "lakeguard_capability"
+    ],
+    "missing_or_empty_fields": [],
+    "all_required_fields_populated": true,
+    "established_root_cause_count": 83,
+    "unestablished_root_cause_count": 13,
+    "unestablished_root_cause_ids": [
+      "LG-005",
+      "LG-009",
+      "LG-045",
+      "LG-049",
+      "LG-051",
+      "LG-061",
+      "LG-064",
+      "LG-075",
+      "LG-076",
+      "LG-088",
+      "LG-089",
+      "LG-092",
+      "LG-096"
+    ],
+    "unestablished_root_causes": [
+      {
+        "id": "LG-005",
+        "ecosystem": "Apache Iceberg",
+        "title": "Time-travel filter is silently dropped when its column name is a partition source in the current schema",
+        "current_status": "OPEN",
+        "source_url": "https://github.com/apache/iceberg/issues/19271",
+        "is_initial_lead": true,
+        "root_cause": "unestablished (report describes Spark scan silently dropping pushed-down time-travel filter WHERE x = 1 when x names a different column that is an identity partition source in the current schema after column name swap)."
+      },
+      {
+        "id": "LG-009",
+        "ecosystem": "Apache Iceberg",
+        "title": "Spark: INSERT after dropping a partition source column silently resurrects deleted rows",
+        "current_status": "OPEN",
+        "source_url": "https://github.com/apache/iceberg/issues/19388",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (after replacing partition field and dropping the old partition source column, a subsequent INSERT causes earlier v2 merge-on-read position deletes to no longer suppress deleted rows, or v3 ValidationException on mismatched PartitionData)."
+      },
+      {
+        "id": "LG-045",
+        "ecosystem": "Apache Hudi",
+        "title": "Data skipping drops rows after DROP COLUMN + ADD COLUMNS with the same name",
+        "current_status": "CLOSED (COMPLETED)",
+        "source_url": "https://github.com/apache/hudi/issues/20905",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (reported symptom: after ALTER TABLE DROP COLUMN + ADD COLUMNS with the same column name, WHERE col IS NULL with hoodie.enable.data.skipping=true drops pre-evolution files whose rows are logically NULL; fixed by merged PR #21041, internal diff not inspected)."
+      },
+      {
+        "id": "LG-049",
+        "ecosystem": "DuckDB",
+        "title": "OR filter pushed into read_parquet gives wrong, nondeterministic counts on a dictionary-encoded string column",
+        "current_status": "CLOSED (COMPLETED)",
+        "source_url": "https://github.com/duckdb/duckdb/issues/29527",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (reproduces nondeterministically as a filter_pushdown bug when an OR filter comparing TRY_CAST(col AS BIGINT) with a non-literal constant expression is pushed into read_parquet alongside a selective row-group range filter on a >=20k-row PyArrow dictionary-encoded Parquet file; fixed by merged PR #29540)."
+      },
+      {
+        "id": "LG-051",
+        "ecosystem": "DuckDB",
+        "title": "`WHERE c IS NULL` on a PLAIN-encoded Parquet string column with `min == max` returns every row and reports the non-NULL values as NULL",
+        "current_status": "CLOSED (COMPLETED)",
+        "source_url": "https://github.com/duckdb/duckdb/issues/27456",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (reporter suspected extension/parquet/parquet_statistics.cpp calling StringStats::FromConstant on top of StringStats::CreateEmpty when min == max on PLAIN-encoded VARCHAR/BLOB chunks with null_count > 0, dropping nullability/returning non-nulls as NULL on WHERE c IS NULL; fixed by merged PR #27514)."
+      },
+      {
+        "id": "LG-061",
+        "ecosystem": "Polars",
+        "title": "`head()`/`slice()` returns too many rows when an Iceberg position delete is past the end of a file",
+        "current_status": "CLOSED (COMPLETED)",
+        "source_url": "https://github.com/pola-rs/polars/issues/30407",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (exact Rust slice/limit accounting bug omitted from issue body; manifests when an Iceberg position delete index exceeds the data file's actual row count while .head(5)/.slice() is pushed into scan_parquet across two files, returning 6 rows instead of 5; fixed by merged PR #30412)."
+      },
+      {
+        "id": "LG-064",
+        "ecosystem": "Polars",
+        "title": "`scan_parquet` predicate filtering can return incorrect results on all `1.32.x` releases when > 128 rows",
+        "current_status": "CLOSED (COMPLETED)",
+        "source_url": "https://github.com/pola-rs/polars/issues/24167",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (scan-side predicate evaluation bug in Polars 1.32.x for string is_in filters when a Parquet file has > 128 rows; maintainer @orlp confirmed writer is unaffected and integer is_in works; fixed by merged PR #24184)."
+      },
+      {
+        "id": "LG-075",
+        "ecosystem": "Trino",
+        "title": "Something wrong with MOR on Iceberg tables after deletes. 468 -> 469, 470, 471",
+        "current_status": "CLOSED (COMPLETED)",
+        "source_url": "https://github.com/trinodb/trino/issues/25151",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (correctness regression in Trino 469-471 causing inconsistent record counts on Iceberg tables with MOR deletes compared against Trino 458/468 and Spark even though metadata file counts match; fixed by merged PR #25186)."
+      },
+      {
+        "id": "LG-076",
+        "ecosystem": "Trino",
+        "title": "Deleted records returned when using equality deletes and filtering on columns not part of the Iceberg Identifier Field IDs",
+        "current_status": "OPEN",
+        "source_url": "https://github.com/trinodb/trino/issues/22393",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (reported symptom: deleted rows reappear on Trino 449 when querying an ORC Iceberg v2 table with WHERE NOT order_void on a non-identifier, non-partition boolean column whereas unfiltered SELECT * omits them; maintainer could not reproduce on master without Java writer snippet)."
+      },
+      {
+        "id": "LG-088",
+        "ecosystem": "Apache Flink",
+        "title": "FLOAT column compared with DOUBLE literal (= / IN) silently narrows DOUBLE to FLOAT and returns wrong rows",
+        "current_status": "Open",
+        "source_url": "https://issues.apache.org/jira/browse/FLINK-41809",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (observed Flink 2.3.0 Batch SQL runtime/type-coercion narrows DOUBLE literals such as CAST(0.1 AS DOUBLE) to FLOAT on WHERE x = ... or WHERE x IN (...) against a FLOAT column storing 0.1f, matching even with table.optimizer.source.predicate-pushdown-enabled=false and contradicting CAST(x AS DOUBLE) = CAST(0.1 AS DOUBLE), Spark 4.1.2, Trino 484, and DuckDB 2.0.1)."
+      },
+      {
+        "id": "LG-089",
+        "ecosystem": "Apache Flink",
+        "title": "MIN(DOUBLE) and MAX(DOUBLE) return order-dependent wrong results when input contains NaN",
+        "current_status": "Open",
+        "source_url": "https://issues.apache.org/jira/browse/FLINK-41807",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (suspected cause in report: generated MIN(DOUBLE) and MAX(DOUBLE) aggregate accumulators use raw Java < / > operators rather than Double.compare / explicit NaN guards, so val < NaN and val > NaN evaluate false\u2014permanently locking MIN/MAX to NaN if NaN arrives first, or silently ignoring NaN if a finite value arrives first)."
+      },
+      {
+        "id": "LG-092",
+        "ecosystem": "Apache Flink",
+        "title": "Parquet reader fails on reordered nested ROW fields with different physical types",
+        "current_status": "Open",
+        "source_url": "https://issues.apache.org/jira/browse/FLINK-41554",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (reading a Parquet file written with ROW<y STRING, x INT> using declared read schema ROW<x INT, y STRING> throws IllegalArgumentException: Unexpected type: BINARY in ParquetSplitReaderUtil.createWritableColumnVector; internal column-position vs name mapping cause not traced in report)."
+      },
+      {
+        "id": "LG-096",
+        "ecosystem": "Apache Flink",
+        "title": "Flink: Upserts and deletes after a partition spec change leave duplicate and deleted rows in the table",
+        "current_status": "OPEN",
+        "source_url": "https://github.com/apache/iceberg/issues/18748",
+        "is_initial_lead": false,
+        "root_cause": "unestablished (internal writer/committer cause not detailed in issue text; after partition spec changes such as unpartitioned -> bucket(4, id) or bucket(2) -> bucket(4) -> bucket(2), Flink upserts and CDC equality deletes fail to remove or update prior-spec rows across FlinkSink, IcebergSink, and DynamicIcebergSink, leaving duplicate PKs or resurrected rows even after compaction; draft fix PR #18747)."
+      }
+    ],
+    "lg_005_indexed": true,
+    "phase5_local_repro_candidate_count": 17,
+    "phase5_local_repro_candidate_ids": [
+      "LG-019",
+      "LG-020",
+      "LG-021",
+      "LG-022",
+      "LG-023",
+      "LG-031",
+      "LG-038",
+      "LG-039",
+      "LG-042",
+      "LG-052",
+      "LG-053",
+      "LG-055",
+      "LG-057",
+      "LG-058",
+      "LG-059",
+      "LG-077",
+      "LG-078"
+    ],
+    "phase5_local_repro_candidates": [
+      {
+        "id": "LG-019",
+        "ecosystem": "PyIceberg",
+        "title": "Row filter compares INT96 nanoseconds before the downcast to microseconds",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: reproduces in <1s with pyiceberg 0.12.0 + pyarrow 26.0.1 in lakeguard uv env."
+      },
+      {
+        "id": "LG-020",
+        "ecosystem": "PyIceberg",
+        "title": "upsert rewrites unchanged rows that contain NaN on every call",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: reproduces cleanly with pyiceberg + pyarrow in SqlCatalog."
+      },
+      {
+        "id": "LG-021",
+        "ecosystem": "PyIceberg",
+        "title": "Data files written by the pyarrow writer never report nan_value_counts, so NaN-aware scan pruning is silently unavailable",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: directly inspectable via pyiceberg 0.12.0 + pyarrow 26.0.1."
+      },
+      {
+        "id": "LG-022",
+        "ecosystem": "PyIceberg",
+        "title": "Data files written by PyIceberg have no nan_value_counts, so `delete()` drops NaN rows that do not match the filter",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: 10-line reproducible silent data loss on pyiceberg 0.12.0."
+      },
+      {
+        "id": "LG-023",
+        "ecosystem": "PyIceberg",
+        "title": "Partial deletes can bring back rows removed by earlier delete files",
+        "current_status": "CLOSED (COMPLETED)",
+        "phase5_repro_notes": "Good Phase 5 historical regression check on pinned pyiceberg 0.12.0."
+      },
+      {
+        "id": "LG-031",
+        "ecosystem": "Parquet",
+        "title": "[C++][Dataset][Parquet] Row group of +0.0 values is skipped: statistics (-0.0, +0.0) become the guarantee `x == -0.0`",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: 8-line repro on pyarrow 26.0.1."
+      },
+      {
+        "id": "LG-038",
+        "ecosystem": "Delta Lake",
+        "title": "Float stats written without NaN let Delta Spark data skipping drop NaN rows",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Phase 5 local Python candidate: write_deltalake immediately emits maxValues=998.0 for [998.0, nan] in deltalake 1.7.0 (triggering Spark skipping)."
+      },
+      {
+        "id": "LG-039",
+        "ecosystem": "Delta Lake",
+        "title": "[Bug]: NaN values are replaced or deleted when a file's float min and max are equal",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: reproduces in <1s with deltalake 1.7.0 + QueryBuilder / update / delete."
+      },
+      {
+        "id": "LG-042",
+        "ecosystem": "Delta Lake",
+        "title": "[Bug]: predicates with a fractional literal on an integer or decimal column are rounded to the column type, so delete/update/merge/add_constraint act on the wrong rows",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Top Phase 5 local Python candidate: directly testable on deltalake 1.7.0."
+      },
+      {
+        "id": "LG-052",
+        "ecosystem": "DuckDB",
+        "title": "Parquet writer: DELTA_BINARY_PACKED on INT32 columns emits 33-bit miniblocks, files unreadable by pyarrow and arrow-rs",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Pure local Python with installed duckdb 2.0.1 + pyarrow 26.0.1 + datafusion 55.0.0; reproduces in <1s."
+      },
+      {
+        "id": "LG-053",
+        "ecosystem": "DuckDB",
+        "title": "Silent Data Loss (Over-Pruning) in `duckdb-iceberg`: `truncate(W, INT32_MIN)` Wraps Partition Value to Positive `INT32` and Drops Matching Rows on `<` / `<=` / `BETWEEN`",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Local Python fixture using pyarrow/fastavro/pyiceberg Iceberg v2 metadata scanned with installed duckdb 2.0.1 iceberg extension."
+      },
+      {
+        "id": "LG-055",
+        "ecosystem": "DuckDB",
+        "title": "delta_scan silently drops rows on range filter after FLOAT -> DOUBLE type widening due to JSON stats precision loss",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Pure local Python with installed duckdb 2.0.1 (delta extension) + pyarrow/deltalake crafting the exact _delta_log JSON commit."
+      },
+      {
+        "id": "LG-057",
+        "ecosystem": "Polars",
+        "title": "`scan_pyarrow_dataset` pushes comparisons down with PyArrow semantics: NaN rows dropped from `x > 5` / `x == nan`, Enum columns compared as strings",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Trivial 25-line pure local Python script with installed polars 2.2.0 and pyarrow 26.0.1."
+      },
+      {
+        "id": "LG-058",
+        "ecosystem": "Polars",
+        "title": "`scan_delta` / `read_delta` silently saturate INT96 timestamps outside the nanosecond range to 2262-04-11",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Pure local Python with installed pyarrow 26.0.1 + deltalake 1.7.0 + polars 2.2.0."
+      },
+      {
+        "id": "LG-059",
+        "ecosystem": "Polars",
+        "title": "`scan_iceberg` reads wrong values after `add_column` reuses a renamed column's name in files without field IDs",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Pure local Python with installed pyiceberg 0.12.0 + pyarrow 26.0.1 + polars 2.2.0."
+      },
+      {
+        "id": "LG-077",
+        "ecosystem": "DataFusion / Comet",
+        "title": "Plain `SELECT` of a Parquet float column returns wrong values: NaN rows are replaced by the statistics constant when min == max",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Trivial pure local Python repro using pyarrow 26.0.1 + datafusion 55.0.0."
+      },
+      {
+        "id": "LG-078",
+        "ecosystem": "DataFusion / Comet",
+        "title": "Wrong results: `ORDER BY <double>, ... LIMIT n` drops `-0.0` rows when 0.0 arrives in an earlier batch (TopK dynamic filter)",
+        "current_status": "OPEN",
+        "phase5_repro_notes": "Pure local Python/SQL via installed datafusion 55.0.0 SessionContext (requires verifying if #22835 is active in 55.0.0 too)."
+      }
+    ],
+    "closed_python_cp312_candidates_count": 23,
+    "closed_python_cp312_candidate_ids": [
+      "LG-023",
+      "LG-024",
+      "LG-025",
+      "LG-028",
+      "LG-029",
+      "LG-032",
+      "LG-033",
+      "LG-036",
+      "LG-040",
+      "LG-041",
+      "LG-043",
+      "LG-049",
+      "LG-050",
+      "LG-051",
+      "LG-054",
+      "LG-056",
+      "LG-060",
+      "LG-061",
+      "LG-062",
+      "LG-063",
+      "LG-064",
+      "LG-079",
+      "LG-080"
+    ],
+    "closed_python_cp312_candidates": [
+      {
+        "id": "LG-023",
+        "ecosystem": "PyIceberg",
+        "title": "Partial deletes can bring back rows removed by earlier delete files",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-15T22:18:36Z",
+        "source_url": "https://github.com/apache/iceberg-python/issues/4291",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/apache/iceberg-python/pull/4374 (merged 2026-11-15).",
+        "affected_implementation": "apache/iceberg-python 0.12.0 prior to PR #4374"
+      },
+      {
+        "id": "LG-024",
+        "ecosystem": "PyIceberg",
+        "title": "StringLiteral to IntegerType/LongType silently truncates fractional strings, changing predicate meaning",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-18T09:42:12Z",
+        "source_url": "https://github.com/apache/iceberg-python/issues/4382",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/apache/iceberg-python/pull/4383 (merged 2026-11-18).",
+        "affected_implementation": "apache/iceberg-python 0.12.0 (main fce8185) prior to PR #4383"
+      },
+      {
+        "id": "LG-025",
+        "ecosystem": "PyIceberg",
+        "title": "Scans raise on year and month partitions at 9999-12-31, and float inf filters return wrong rows",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-27T09:26:12Z",
+        "source_url": "https://github.com/apache/iceberg-python/issues/4404",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/apache/iceberg-python/pull/4406 (merged 2026-11-27).",
+        "affected_implementation": "apache/iceberg-python 0.12.0 (main 33b4ce5) prior to PR #4406"
+      },
+      {
+        "id": "LG-028",
+        "ecosystem": "Parquet",
+        "title": "Column-index filtering can return a value from an earlier row",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-09-04T03:09:24Z",
+        "source_url": "https://github.com/apache/parquet-java/issues/3747",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/apache/parquet-java/pull/3748 (merged 2026-09-04).",
+        "affected_implementation": "apache/parquet-java master (1.19.0-SNAPSHOT at 60175684) prior to PR #3748"
+      },
+      {
+        "id": "LG-029",
+        "ecosystem": "Parquet",
+        "title": "Column index with null_pages=true and null_counts=0 causes silent data loss during filter pushdown",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-05-01T15:44:37Z",
+        "source_url": "https://github.com/apache/parquet-java/issues/3457",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/apache/parquet-java/pull/3458 (merged 2026-05-01).",
+        "affected_implementation": "apache/parquet-java prior to PR #3458"
+      },
+      {
+        "id": "LG-032",
+        "ecosystem": "Parquet",
+        "title": "[Python][C++][Parquet] null_count statistics undercount for a fixed-width leaf under list<struct<...>> when lists are null or empty",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-09-26T10:25:50Z",
+        "source_url": "https://github.com/apache/arrow/issues/51097",
+        "existing_fixes": "Closed/fixed by PR https://github.com/apache/arrow/pull/51357 (issue closed 2026-09-26).",
+        "affected_implementation": "apache/arrow C++/Python Parquet writer (pyarrow 25.0.1 & main prior to PR #51357)"
+      },
+      {
+        "id": "LG-033",
+        "ecosystem": "Parquet",
+        "title": "[Python][C++] 25.0.0 aarch64 wheel: deterministic dictionary-decode failure on Neoverse V1 / AWS Graviton3 (SIGSEGV via iter_batches; ArrowInvalid single-threaded); N1/V2 unaffected; 24.0.0 OK",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-07-30T13:05:56Z",
+        "source_url": "https://github.com/apache/arrow/issues/50503",
+        "existing_fixes": "Closed/fixed by PR https://github.com/apache/arrow/pull/50611 (closed 2026-07-30; duplicate report #50605 also closed).",
+        "affected_implementation": "apache/arrow 25.0.0 manylinux aarch64 wheel on AWS Graviton3 / Neoverse V1 (SVE-256, CPU part 0xd40); pyarrow 24.0.0 unaffected"
+      },
+      {
+        "id": "LG-036",
+        "ecosystem": "Delta Lake",
+        "title": "[BUG][Kernel] Delta Kernel can produce corrupted checkpoint files",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-09-09T16:42:37Z",
+        "source_url": "https://github.com/delta-io/delta/issues/7174",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/delta-io/delta/pull/7221 (closed 2026-09-09).",
+        "affected_implementation": "delta-io/delta 4.3.0 (Delta Kernel ParquetFileWriter) prior to PR #7221"
+      },
+      {
+        "id": "LG-040",
+        "ecosystem": "Delta Lake",
+        "title": "[Bug]: enabling deletion vectors (or any table feature) on a column-mapped table drops columnMapping from the protocol, and reads return NULLs",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-10-31T15:58:09Z",
+        "source_url": "https://github.com/delta-io/delta-rs/issues/4944",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/delta-io/delta-rs/pull/4945 (merged 2026-10-31).",
+        "affected_implementation": "delta-io/delta-rs 1.6.6 (main 2b3893d9) prior to PR #4945"
+      },
+      {
+        "id": "LG-041",
+        "ecosystem": "Delta Lake",
+        "title": "[Bug]: decimal min/max statistics are rounded through f64, so exact-match filters and deletes skip files that contain the row",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-01T16:34:19Z",
+        "source_url": "https://github.com/delta-io/delta-rs/issues/4894",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/delta-io/delta-rs/pull/4895 (merged 2026-11-01).",
+        "affected_implementation": "delta-io/delta-rs 1.6.6 (and deltalake-core 2.0.0 pre-fix) prior to PR #4895"
+      },
+      {
+        "id": "LG-043",
+        "ecosystem": "Delta Lake",
+        "title": "[Bug]: DeltaTable.count() ignores deletion vectors and returns more rows than the table has",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-10-13T14:32:08Z",
+        "source_url": "https://github.com/delta-io/delta-rs/issues/4849",
+        "existing_fixes": "Closed/fixed by merged PR https://github.com/delta-io/delta-rs/pull/4850 (merged 2026-10-13).",
+        "affected_implementation": "delta-io/delta-rs 1.6.6 (post-kernel log replay rewrite b34cff18) prior to PR #4850"
+      },
+      {
+        "id": "LG-049",
+        "ecosystem": "DuckDB",
+        "title": "OR filter pushed into read_parquet gives wrong, nondeterministic counts on a dictionary-encoded string column",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-12-08T12:53:55Z",
+        "source_url": "https://github.com/duckdb/duckdb/issues/29527",
+        "existing_fixes": "Fixed by merged PR duckdb/duckdb#29540 (issue CLOSED COMPLETED 2026-12-08); workaround was SET disabled_optimizers = 'filter_pushdown'.",
+        "affected_implementation": "DuckDB Parquet reader (`read_parquet` with `filter_pushdown` enabled) scanning PyArrow dictionary-encoded zstd Parquet files"
+      },
+      {
+        "id": "LG-050",
+        "ecosystem": "DuckDB",
+        "title": "Parquet: filters on INT96 timestamps written by parquet-mr 1.8.1 silently drop rows (invalid min/max statistics are trusted)",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-03T05:44:27Z",
+        "source_url": "https://github.com/duckdb/duckdb/issues/27863",
+        "existing_fixes": "Fixed by merged PR duckdb/duckdb#28180 (issue CLOSED COMPLETED 2026-11-03).",
+        "affected_implementation": "DuckDB Parquet reader prior to PR #28180 reading INT96 timestamp columns written by parquet-mr 1.8.1 (e.g., AWS Kinesis Firehose / Hive / legacy Spark)"
+      },
+      {
+        "id": "LG-051",
+        "ecosystem": "DuckDB",
+        "title": "`WHERE c IS NULL` on a PLAIN-encoded Parquet string column with `min == max` returns every row and reports the non-NULL values as NULL",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-04T11:40:43Z",
+        "source_url": "https://github.com/duckdb/duckdb/issues/27456",
+        "existing_fixes": "Fixed by merged PR duckdb/duckdb#27514 (issue CLOSED COMPLETED 2026-11-04).",
+        "affected_implementation": "DuckDB main (v2.1.0-dev89158) and 2.0.0.dev Python wheels (regression vs 1.5.6 and 1.6.0.dev214)"
+      },
+      {
+        "id": "LG-054",
+        "ecosystem": "DuckDB",
+        "title": "Equality delete stored in partition `+0.0` is also applied to partition `-0.0`",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-27T09:22:38Z",
+        "source_url": "https://github.com/duckdb/duckdb-iceberg/issues/1803",
+        "existing_fixes": "Fixed by merged PR duckdb/duckdb-iceberg#1819 (issue CLOSED COMPLETED 2026-11-27).",
+        "affected_implementation": "duckdb-iceberg extension (`src/planning/pruning/iceberg_file_pruner.cpp`) prior to PR #1819 on float/double partitioned Iceberg v2 tables with equality deletes"
+      },
+      {
+        "id": "LG-056",
+        "ecosystem": "DuckDB",
+        "title": "delta_scan returns NULL for all partition columns when column mapping is enabled",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-20T09:45:28Z",
+        "source_url": "https://github.com/duckdb/duckdb-delta/issues/343",
+        "existing_fixes": "Fixed in DuckDB v2.0.1 per maintainer @benfleis comment (issue CLOSED COMPLETED 2026-11-20).",
+        "affected_implementation": "DuckDB `delta` extension (`delta_scan`) prior to DuckDB v2.0.1 on partitioned Delta tables with `delta.columnMapping.mode = 'name'`"
+      },
+      {
+        "id": "LG-060",
+        "ecosystem": "Polars",
+        "title": "scan_delta returns deleted rows from partitions whose path is percent-encoded",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-10-30T11:06:39Z",
+        "source_url": "https://github.com/pola-rs/polars/issues/30447",
+        "existing_fixes": "Fixed by merged PR pola-rs/polars#30454 (issue CLOSED COMPLETED 2026-10-30).",
+        "affected_implementation": "Polars 2.1.0 `scan_delta` reading Delta tables with Deletion Vectors enabled under partition values requiring URL percent-encoding"
+      },
+      {
+        "id": "LG-061",
+        "ecosystem": "Polars",
+        "title": "`head()`/`slice()` returns too many rows when an Iceberg position delete is past the end of a file",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-10-29T13:30:45Z",
+        "source_url": "https://github.com/pola-rs/polars/issues/30407",
+        "existing_fixes": "Fixed by merged PR pola-rs/polars#30412 (issue CLOSED COMPLETED 2026-10-29).",
+        "affected_implementation": "Polars 2.1.0 `scan_parquet` with `_deletion_files=('iceberg', ...)` and `.head()` / `.slice()` limit pushdown"
+      },
+      {
+        "id": "LG-062",
+        "ecosystem": "Polars",
+        "title": "Regression in 2.0: `scan_delta` skips files holding matching rows on timestamp filters when Delta's log truncates the max to milliseconds",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-10-22T15:43:41Z",
+        "source_url": "https://github.com/pola-rs/polars/issues/30147",
+        "existing_fixes": "Fixed by merged PR pola-rs/polars#30194 (issue CLOSED COMPLETED 2026-10-22).",
+        "affected_implementation": "Polars 2.0\u20132.1.0 regression in `scan_delta` reading Delta tables with sub-millisecond timestamps"
+      },
+      {
+        "id": "LG-063",
+        "ecosystem": "Polars",
+        "title": "Parquet writer merges UInt64/UInt32 page statistics with a signed comparison (row-group min > max), so `scan_parquet` filters drop matching rows",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-10-22T19:38:09Z",
+        "source_url": "https://github.com/pola-rs/polars/issues/30043",
+        "existing_fixes": "Fixed by merged PR pola-rs/polars#30199 (superseding closed #30073; issue CLOSED COMPLETED 2026-10-22).",
+        "affected_implementation": "Polars 2.0.0 (and main 0b61a868d6) Parquet writer emitting multi-page `UInt64`/`UInt32` column chunks"
+      },
+      {
+        "id": "LG-064",
+        "ecosystem": "Polars",
+        "title": "`scan_parquet` predicate filtering can return incorrect results on all `1.32.x` releases when > 128 rows",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2025-08-25T08:57:56Z",
+        "source_url": "https://github.com/pola-rs/polars/issues/24167",
+        "existing_fixes": "Fixed by merged PR pola-rs/polars#24184 (issue CLOSED COMPLETED 2025-08-25).",
+        "affected_implementation": "Polars 1.32.x releases (confirmed 1.32.3, regression vs 1.31) `scan_parquet` with string `.is_in(...)` predicates"
+      },
+      {
+        "id": "LG-079",
+        "ecosystem": "DataFusion / Comet",
+        "title": "Incorrect Parquet pruning for timestamp-to-time casts across midnight",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-01T03:59:19Z",
+        "source_url": "https://github.com/apache/datafusion/issues/26451",
+        "existing_fixes": "Fixed by merged PR apache/datafusion#26452 (issue CLOSED COMPLETED 2026-11-01).",
+        "affected_implementation": "Apache DataFusion 55.1.0 (commit 484183dc34) Parquet pruning with `arrow_cast(ts, 'Time32(...)' / 'Time64(...)')`"
+      },
+      {
+        "id": "LG-080",
+        "ecosystem": "DataFusion / Comet",
+        "title": "Reading a Variant column from Parquet files with different shredding layouts null-fills typed_value; every shredded field then reads as NULL, with no error",
+        "current_status": "CLOSED (COMPLETED)",
+        "closed_date": "2026-11-19T15:53:59Z",
+        "source_url": "https://github.com/apache/datafusion/issues/27089",
+        "existing_fixes": "Issue CLOSED COMPLETED (2026-11-19) with work directed into a Variant-aware PhysicalExprAdapter in datafusion-variant (no PR linked in issue payload).",
+        "affected_implementation": "Apache DataFusion `branch-56` (1635ed9) with arrow/parquet 60.1 and `datafusion-variant` (`642248a`) reading heterogeneously shredded Variant Parquet tables"
+      }
+    ],
+    "local_reproductions_executed_at_m1": 0,
+    "status_counts": {
+      "open": 60,
+      "closed_or_resolved": 36
+    }
+  },
+  "competitors_catalog": {
+    "total_entries": 39,
+    "required_fields": [
+      "problem_solved",
+      "formats_and_engines",
+      "guarantees",
+      "failures_detected",
+      "failures_missed",
+      "stateful_table_history_support",
+      "runtime_verification_support",
+      "independent_expected_results",
+      "computational_overhead",
+      "integration_requirements",
+      "known_limitations"
+    ],
+    "missing_or_empty_fields": [],
+    "all_required_fields_populated": true,
+    "named_r5_competitors_matched": {
+      "SQLancer": [
+        "sqlancer"
+      ],
+      "SQLsmith": [
+        "sqlsmith"
+      ],
+      "Parquity": [
+        "parquity"
+      ],
+      "Apache Arrow Archery": [
+        "apache_arrow_archery"
+      ],
+      "Apache Parquet Testing": [
+        "apache_parquet_testing"
+      ],
+      "Apache Iceberg Multi-Engine": [
+        "apache_iceberg_interop_tests"
+      ],
+      "Iceberg Compatibility Matrix": [
+        "icebergmatrix"
+      ],
+      "Microsoft LST-Bench": [
+        "microsoft_lst_bench"
+      ],
+      "Microsoft LakeBench": [
+        "microsoft_lakebench"
+      ],
+      "Apache XTable": [
+        "apache_xtable"
+      ],
+      "Veridelta": [
+        "veridelta"
+      ],
+      "Difflake": [
+        "difflake"
+      ],
+      "duck_diff": [
+        "duck_diff"
+      ],
+      "data-diff": [
+        "datafold_oss_data_diff"
+      ]
+    },
+    "all_named_r5_present": true
+  }
+}

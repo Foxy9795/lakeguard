@@ -1,0 +1,92 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-031",
+  "created_utc": "2026-12-10T14:35:27.811078+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "parquet",
+  "table_entry_relative": ".",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "pyarrow: multiset mismatch (expected_rows=2, actual_rows=0, missing_rows=2, extra_rows=0)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 2,
+    "actual_rows": 0,
+    "missing_rows": 2,
+    "extra_rows": 0,
+    "missing_sample_hex": "00000003010240000000000000000101034000000000000000000108000000000000000161",
+    "extra_sample_hex": null,
+    "engine": "pyarrow",
+    "engine_version": "26.0.1",
+    "plan": "pds.dataset(p31.parquet).to_table(filter=(divide(1, x) > 0))"
+  },
+  "risk_rules": [
+    "R_NAN_PUSHDOWN"
+  ],
+  "nan_policy": "IEEE_754",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "FilterNode",
+    "child": {
+      "__ast__": "ScanNode",
+      "table_name": "t",
+      "alias": null,
+      "columns": null
+    },
+    "predicate": {
+      "__ast__": "BinaryOp",
+      "op": ">",
+      "left": {
+        "__ast__": "BinaryOp",
+        "op": "/",
+        "left": {
+          "__ast__": "Literal",
+          "value": 1.0,
+          "logical_type": {
+            "__type__": "FloatType",
+            "bits": 64
+          }
+        },
+        "right": {
+          "__ast__": "ColRef",
+          "name": "x",
+          "qualifier": null
+        }
+      },
+      "right": {
+        "__ast__": "Literal",
+        "value": 0.0,
+        "logical_type": {
+          "__type__": "FloatType",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "minimization": {
+    "before_rows": 2,
+    "after_rows": 1,
+    "before_cols": 3,
+    "after_cols": 1
+  },
+  "notes": "arrow#55948 (-0.0,+0.0) stats RG skip",
+  "oracle_expected_schema": null,
+  "oracle_expected_rows": null,
+  "file_sha256s": {
+    "p31.parquet": "9e9cd55ce70b11383d65a81add616a082aa26d72025e2c31b5d1c53ae696451b"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-031\""
+}

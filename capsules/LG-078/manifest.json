@@ -1,0 +1,79 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-078",
+  "created_utc": "2026-12-10T14:35:43.055013+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "parquet",
+  "table_entry_relative": ".",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "datafusion: actual output is not monotonically sorted at row 1",
+  "witness": {
+    "kind": "sort_order_violation",
+    "row_index": 1,
+    "engine": "datafusion",
+    "engine_version": "55.0.0",
+    "plan": "{'plan_type': 'logical_plan', 'plan': 'Sort: t.x ASC NULLS LAST, t.y ASC NULLS LAST, fetch=2\\n  SubqueryAlias: t\\n    TableScan: _lg_tbl_0 projection=[x, y]'}\n{'plan_type': 'physical_plan', 'plan': 'SortPreservingMergeExec: [x@0 ASC NULLS LAST, y@1 ASC NULLS LAST], fetch=2\\n  SortExec: TopK(fetch=2), expr=[x@0 ASC NULLS LAST, y@1 ASC NULLS LAST], preserve_partitioning=[true]\\n    DataSourceExec: file_groups={2 groups: [[C:/Users/siddh/AppData/Local/Temp/lg_phase5_d3dwdmay/lg078_dir/part-0.parquet], [C:/Users/siddh/AppData/Local/Temp/lg_phase5_d3dwdmay/lg078_dir/part-1.parquet]]}, projection=[x, y], file_type=parquet, predicate=DynamicFilter [ empty ], sort_order_for_reorder=[x@0 ASC NULLS LAST, y@1 ASC NULLS LAST], dynamic_rg_pruning=eligible\\n'}"
+  },
+  "risk_rules": [],
+  "nan_policy": "TOTAL_ORDER",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "LimitNode",
+    "child": {
+      "__ast__": "SortNode",
+      "child": {
+        "__ast__": "ScanNode",
+        "table_name": "t",
+        "alias": null,
+        "columns": null
+      },
+      "order_by": [
+        {
+          "__ast__": "OrderByItem",
+          "expr": {
+            "__ast__": "ColRef",
+            "name": "x",
+            "qualifier": null
+          },
+          "ascending": true,
+          "nulls_first": null
+        },
+        {
+          "__ast__": "OrderByItem",
+          "expr": {
+            "__ast__": "ColRef",
+            "name": "y",
+            "qualifier": null
+          },
+          "ascending": true,
+          "nulls_first": null
+        }
+      ]
+    },
+    "limit": 2,
+    "offset": 0
+  },
+  "minimization": null,
+  "notes": "datafusion#26618 TopK signed zero drop",
+  "oracle_expected_schema": null,
+  "oracle_expected_rows": null,
+  "file_sha256s": {
+    "part-0.parquet": "1490341266edd0858eb4a581ff7fd4333b797a31c24e573ba0493a169e049217",
+    "part-1.parquet": "8e372878ed9a182489bf1e2c425c4ef349566de88b53035daebc8377365d7ce8"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-078\""
+}

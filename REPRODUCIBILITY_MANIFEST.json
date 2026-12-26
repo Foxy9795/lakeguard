@@ -1,0 +1,77 @@
+{
+  "project": "LakeGuard",
+  "version": "0.1.0",
+  "isolation_mode": "local_only_no_external_publish",
+  "python_requires": ">=3.12,<3.13",
+  "lockfile": "uv.lock",
+  "pinned_runtime_versions": {
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2"
+  },
+  "reproducible_artifacts": {
+    "phase1_defects_catalog": {
+      "path": "research/defects_catalog.json",
+      "count": 96,
+      "independently_verifiable": "Fetched from GitHub issueViewerRoute JSON / Jira REST; URLs and dates cited verbatim"
+    },
+    "phase1_competitors_catalog": {
+      "path": "research/competitors.json",
+      "count": 39,
+      "independently_verifiable": "Source-verified across public repositories and arXiv papers"
+    },
+    "phase5_upstream_reproductions": {
+      "command": "uv run python reproductions/run_reproductions.py",
+      "output_path": "reproductions/reproduction_results.json",
+      "capsules_dir": "capsules",
+      "verified_counts": {
+        "total_tested": 18,
+        "reproduced_open_upstream": 16,
+        "reproduced_historical_bug": 1,
+        "control_spec_checks": 1,
+        "lakeguard_detected_count": 18,
+        "exported_capsules": 10
+      }
+    },
+    "phase6_large_scale_campaign": {
+      "command": "uv run python experiments/run_campaign.py --histories 1000",
+      "quick_pilot_command": "uv run python experiments/run_campaign.py --histories 20",
+      "output_paths": [
+        "experiments/results/campaign_corpus_spec.json",
+        "experiments/results/campaign_summary.json",
+        "experiments/results/campaign_mutations.json",
+        "experiments/results/campaign_cases.csv"
+      ],
+      "verified_counts": {
+        "total_histories": 1000,
+        "train_histories": 600,
+        "holdout_histories": 400,
+        "materialization_errors": 0,
+        "storage_oracle_verified": 1000,
+        "total_semantic_test_cases": 20346,
+        "synthetic_mutations_tp": 80,
+        "synthetic_mutations_total": 80
+      }
+    },
+    "phase7_competitive_benchmarks": {
+      "command": "uv run python experiments/run_competitive_bench.py",
+      "output_path": "experiments/results/competitive_benchmarks.json"
+    },
+    "local_integration_demos": {
+      "paths": [
+        "examples/integrations/pytest_ci_gate_demo.py",
+        "examples/integrations/duckdb_runtime_guard_demo.py",
+        "examples/integrations/cross_engine_table_audit_demo.py",
+        "examples/integrations/sqlite_incremental_ci_hook_demo.py"
+      ],
+      "tested_in_pytest": "tests/unit/test_ui_and_cli.py"
+    }
+  },
+  "known_non_local_items": [
+    "Apache Spark, Trino, ClickHouse, Flink, and Java Apache Iceberg 1.12.0 runtime clusters are analyzed in research/defects_catalog.json and modeled in local fixtures (LG-001) rather than executed in multi-node JVM clusters."
+  ]
+}

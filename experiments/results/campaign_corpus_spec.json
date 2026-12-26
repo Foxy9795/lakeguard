@@ -1,0 +1,53 @@
+{
+  "total_histories": 1000,
+  "train_histories": 600,
+  "holdout_histories": 400,
+  "by_format": {
+    "parquet": 400,
+    "delta": 250,
+    "iceberg_v3": 250,
+    "iceberg_v2": 100
+  },
+  "train_feature_coverage": {
+    "add_default": 78,
+    "compact": 80,
+    "drop_reuse": 12,
+    "dv_delete": 82,
+    "edge_values": 600,
+    "eq_delete": 70,
+    "int96": 240,
+    "nested_types": 600,
+    "part_evolution": 75,
+    "pos_delete": 39,
+    "rename": 91,
+    "rollback_restore": 360,
+    "same_seq_eq_delete": 53,
+    "update_rows": 92,
+    "widen_date": 36,
+    "widen_decimal": 75,
+    "widen_float": 73,
+    "widen_int": 85
+  },
+  "holdout_feature_coverage": {
+    "add_default": 52,
+    "compact": 49,
+    "drop_reuse": 7,
+    "dv_delete": 50,
+    "edge_values": 400,
+    "eq_delete": 46,
+    "int96": 160,
+    "nested_types": 400,
+    "part_evolution": 57,
+    "pos_delete": 27,
+    "rename": 52,
+    "rollback_restore": 240,
+    "same_seq_eq_delete": 30,
+    "update_rows": 63,
+    "widen_date": 23,
+    "widen_decimal": 59,
+    "widen_float": 55,
+    "widen_int": 59
+  },
+  "generation_seconds": 0.9351,
+  "histories_per_sec": 1069.45
+}

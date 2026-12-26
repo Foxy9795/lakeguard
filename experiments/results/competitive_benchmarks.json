@@ -1,0 +1,135 @@
+{
+  "generated_utc": "2026-12-10T14:06:14Z",
+  "capability_matrix": [
+    {
+      "case": "agg_sum_count_min_collision",
+      "pk_rowcount_diff_detected": true,
+      "sqlancer_tlp_detected": false,
+      "parquity_detected": false,
+      "lakeguard_detected": true
+    },
+    {
+      "case": "duckdb_nan_gt_0_vs_ieee754",
+      "pk_rowcount_diff_detected": false,
+      "sqlancer_tlp_detected": false,
+      "sqlancer_norec_detected": false,
+      "parquity_detected": false,
+      "lakeguard_detected": true
+    },
+    {
+      "case": "parquet_duplicate_column_names",
+      "pk_rowcount_diff_detected": false,
+      "sqlancer_tlp_detected": false,
+      "parquity_detected": false,
+      "lakeguard_detected": true
+    },
+    {
+      "case": "datafusion_26490_nan_constant_replace",
+      "pk_rowcount_diff_detected": false,
+      "sqlancer_tlp_detected": false,
+      "parquity_detected": false,
+      "lakeguard_detected": true
+    },
+    {
+      "case": "stateful_zombie_column_name_reuse",
+      "pk_rowcount_diff_detected": false,
+      "sqlancer_tlp_detected": false,
+      "parquity_detected": false,
+      "lakeguard_detected": true
+    }
+  ],
+  "parquity_comparison": {
+    "parquity_smoke_rc": 0,
+    "parquity_smoke_ms": 2420.67,
+    "parquity_fuzz_12_rc": 1,
+    "parquity_fuzz_12_ms": 14033.74,
+    "parquity_fuzz_summary": {
+      "status": "RUN_PUBLISHED",
+      "command": "fuzz"
+    },
+    "parquity_scan_windows": {
+      "command": "scan",
+      "error": {
+        "detail": "scan input admission requires no-follow file access",
+        "kind": "SCAN_UNAVAILABLE"
+      },
+      "format": "parquity.cli.v1",
+      "status": "CONFIGURATION_ERROR"
+    },
+    "lakeguard_12_query_suite_ms": 1152.54,
+    "honest_tradeoffs": "Parquity excels at zero-config writer x reader matrix testing on POSIX; on Windows `parquity scan` fails with SCAN_UNAVAILABLE (O_NOFOLLOW), and Parquity lacks SQL query semantics, Lakehouse metadata (Iceberg/Delta), stateful histories, and runtime protection."
+  },
+  "snapshot_scaling": [
+    {
+      "snapshots": 5,
+      "naive_uncached_ms": 516.25,
+      "lakeguard_incremental_ms": 405.91,
+      "lakeguard_strict_exact_ms": 572.33,
+      "sqlancer_tlp_ms": 175.99,
+      "speedup_inc_vs_naive": 1.27,
+      "speedup_strict_exact_vs_naive": 0.9,
+      "naive_files_decoded": 15,
+      "inc_files_decoded": 5,
+      "inc_files_reused": 10,
+      "strict_exact_files_decoded": 5,
+      "strict_exact_files_reused": 10
+    },
+    {
+      "snapshots": 10,
+      "naive_uncached_ms": 1562.0,
+      "lakeguard_incremental_ms": 1610.02,
+      "lakeguard_strict_exact_ms": 2114.38,
+      "sqlancer_tlp_ms": 718.82,
+      "speedup_inc_vs_naive": 0.97,
+      "speedup_strict_exact_vs_naive": 0.74,
+      "naive_files_decoded": 55,
+      "inc_files_decoded": 10,
+      "inc_files_reused": 45,
+      "strict_exact_files_decoded": 10,
+      "strict_exact_files_reused": 45
+    },
+    {
+      "snapshots": 20,
+      "naive_uncached_ms": 5220.68,
+      "lakeguard_incremental_ms": 2960.17,
+      "lakeguard_strict_exact_ms": 3117.82,
+      "sqlancer_tlp_ms": 828.69,
+      "speedup_inc_vs_naive": 1.76,
+      "speedup_strict_exact_vs_naive": 1.67,
+      "naive_files_decoded": 210,
+      "inc_files_decoded": 20,
+      "inc_files_reused": 190,
+      "strict_exact_files_decoded": 20,
+      "strict_exact_files_reused": 190
+    },
+    {
+      "snapshots": 50,
+      "naive_uncached_ms": 27320.86,
+      "lakeguard_incremental_ms": 12664.24,
+      "lakeguard_strict_exact_ms": 14273.27,
+      "sqlancer_tlp_ms": 4281.52,
+      "speedup_inc_vs_naive": 2.16,
+      "speedup_strict_exact_vs_naive": 1.91,
+      "naive_files_decoded": 1275,
+      "inc_files_decoded": 50,
+      "inc_files_reused": 1225,
+      "strict_exact_files_decoded": 50,
+      "strict_exact_files_reused": 1225
+    }
+  ],
+  "localization_32_partitions": {
+    "total_files": 32,
+    "full_scan_files_scanned": 32,
+    "localized_files_kept": 1,
+    "localized_files_pruned": 31,
+    "full_scan_ms": 1113.81,
+    "localized_ms": 599.57
+  },
+  "runtime_guard_overhead": {
+    "duckdb_unprotected_ms": 56.156,
+    "guard_verify_only_clean_ms": 64.443,
+    "guard_protect_clean_allow_ms": 68.995,
+    "guard_protect_nan_mitigate_ms": 125.945
+  },
+  "rss_mib": 185.84
+}

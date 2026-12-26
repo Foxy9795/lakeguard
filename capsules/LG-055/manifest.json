@@ -1,0 +1,84 @@
+{
+  "capsule_version": "1.0",
+  "defect_id": "LG-055",
+  "created_utc": "2026-12-10T14:35:35.168236+00:00",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "deltalake": "1.7.0",
+    "datafusion": "55.0.0",
+    "parquity": "0.2.2",
+    "lakeguard": "0.1.0"
+  },
+  "table_format": "delta",
+  "table_entry_relative": ".",
+  "snapshot_id": null,
+  "version": null,
+  "verdict": "INCORRECT",
+  "detail": "duckdb: multiset mismatch (expected_rows=1, actual_rows=0, missing_rows=1, extra_rows=0)",
+  "witness": {
+    "kind": "multiset_mismatch",
+    "expected_rows": 1,
+    "actual_rows": 0,
+    "missing_rows": 1,
+    "extra_rows": 0,
+    "missing_sample_hex": "0000000201022000000000000000010103403fb99999a0000000",
+    "extra_sample_hex": null,
+    "engine": "duckdb",
+    "engine_version": "2.0.1",
+    "plan": "\u256d\u2500 Projection \u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Projections: id, \u2502\n\u2502              x   \u2502\n\u2502 ~0 rows          \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\u256d\u2500 Delta Scan \u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Projections: x,  \u2502\n\u2502              id  \u2502\n\u2502 Filters: x > 0.1 \u2502\n\u2502 ~0 rows          \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+  },
+  "risk_rules": [
+    "R_NAN_PUSHDOWN",
+    "R_DELTA_TYPE_WIDENING"
+  ],
+  "nan_policy": "TOTAL_ORDER",
+  "canonical_mode": "RELATIONAL_SQL",
+  "query_sql": null,
+  "query_ast": {
+    "__ast__": "FilterNode",
+    "child": {
+      "__ast__": "ScanNode",
+      "table_name": "t",
+      "alias": null,
+      "columns": null
+    },
+    "predicate": {
+      "__ast__": "BinaryOp",
+      "op": ">",
+      "left": {
+        "__ast__": "ColRef",
+        "name": "x",
+        "qualifier": null
+      },
+      "right": {
+        "__ast__": "Cast",
+        "expr": {
+          "__ast__": "Literal",
+          "value": 0.1,
+          "logical_type": {
+            "__type__": "FloatType",
+            "bits": 64
+          }
+        },
+        "target_type": {
+          "__type__": "FloatType",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "minimization": null,
+  "notes": "duckdb-delta#443 FLOAT->DOUBLE stats precision loss",
+  "oracle_expected_schema": null,
+  "oracle_expected_rows": null,
+  "file_sha256s": {
+    "_delta_log/00000000000000000000.json": "7f1bafdfe5a00d7c6698e8e3ddebc90dba00ad6d4488f305bb97b2932bb077e0",
+    "part-0.parquet": "9315306d91fed24a0422878ec503a998b618c8c756d7445042981256384e677d"
+  },
+  "replay_command": "lakeguard replay \"C:/Users/siddh/Desktop/Sid Project/Python/Antigravity/lakeguard/capsules/LG-055\""
+}
